@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Тренеры | Fitness </title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        :root { --violet: #6f42c1; --dark-violet: #4b2394; }
+        .navbar { background-color: var(--dark-violet) !important; }
+        .card { border: none; border-radius: 15px; }
+        .badge-violet { background-color: var(--violet); color: white; }
+        .text-violet { color: var(--violet); }
+    </style>
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark shadow mb-4">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/">🏋️‍♀️ FITNESS </a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="/clients">Клиенты</a>
+            <a class="nav-link active" href="/coaches">Тренеры</a>
+            <a class="nav-link" href="/specs">Специализации</a>
+            <a class="nav-link text-white fw-bold ms-lg-3" href="/">🏠 Главная</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="card shadow-sm p-4 mb-4">
+        <h3 class="mb-4">Команда тренеров</h3>
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+            <tr>
+                <th>ID</th>
+                <th>ФИО</th>
+                <th>Специализация</th>
+                <th>Контакты</th> <th class="text-center">Действия</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="coach : ${coaches}">
+                <td th:text="${coach.coach_number}" class="text-muted small"></td>
+                <td th:text="${coach.full_name}" class="fw-bold text-violet"></td>
+                <td>
+                    <span class="badge bg-light text-dark border"
+                          th:text="${coach.specialization != null ? coach.specialization.name : 'Общее'}">
+                    </span>
+                </td>
+                <td>
+                    <div th:text="${coach.phone}"></div>
+                    <div class="small text-muted" th:text="${coach.email}"></div>
+                </td>
+                <td class="text-center">
+                    <a th:href="@{/coaches/edit/{id}(id=${coach.coach_number})}" class="btn btn-sm btn-outline-warning border-0">✎</a>
+                    <a th:href="@{/coaches/delete/{id}(id=${coach.coach_number})}"
+                       class="btn btn-sm btn-outline-danger border-0"
+                       onclick="return confirm('Вы уверены? Удаление тренера может повлиять на записи клиентов.')">✕</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card shadow-sm p-4 bg-white">
+        <div class="d-flex align-items-center mb-3">
+            <span class="fs-4 me-2">✙</span>
+            <h5 class="m-0 text-dark">Принять нового тренера</h5>
+        </div>
+        <form th:action="@{/coaches/save}" th:object="${newCoach}" method="post" class="row g-3">
+            <div class="col-md-3">
+                <input type="text" th:field="*{full_name}" class="form-control" placeholder="ФИО тренера" required>
+            </div>
+            <div class="col-md-2">
+                <select th:field="*{specialization}" class="form-select">
+                    <option th:each="s : ${specs}" th:value="${s.specialization_number}" th:text="${s.name}"></option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <input type="text"
+                       th:field="*{phone}"
+                       class="form-control"
+                       placeholder="89001234567"
+                       pattern="[0-9]{10,11}"
+                       title="Введите только цифры (от 10 до 11 знаков)"
+                       oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                       required> </div>
+            <div class="col-md-3">
+                <input type="email"
+                       th:field="*{email}"
+                       class="form-control"
+                       placeholder="Email (Email)"
+                       required > </div>
+            <div class="col-md-2">
+                <button class="btn btn-dark text-white w-100 border fw-bold shadow-sm">Добавить</button>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

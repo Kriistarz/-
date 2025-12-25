@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Специализации | Fitness </title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        :root { --violet: #6f42c1; --dark-violet: #4b2394; }
+        .navbar { background-color: var(--dark-violet) !important; }
+        .card { border: none; border-radius: 15px; }
+        .table thead { background-color: #f8f9fa; color: var(--violet); }
+        .text-violet { color: var(--violet); }
+        .btn-outline-warning, .btn-outline-danger { border: none !important; }
+        /* Стиль для сообщения об ошибке */
+        .alert-custom { border-radius: 12px; border: none; background-color: #f8d7da; color: #842029; }
+    </style>
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark shadow mb-4">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/">🏋️‍♀️ FITNESS </a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="/clients">Клиенты</a>
+            <a class="nav-link" href="/coaches">Тренеры</a>
+            <a class="nav-link active" href="/specs">Специализации</a>
+            <a class="nav-link text-white fw-bold ms-lg-3" href="/">🏠 Главная</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="card shadow-sm p-4 mb-4">
+        <h3 class="text-dark mb-4">Направления тренировок</h3>
+        <table class="table table-hover align-middle">
+            <thead>
+            <tr>
+                <th style="width: 100px;">ID</th>
+                <th>Название</th>
+                <th class="text-center" style="width: 150px;">Действия</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="s : ${specs}">
+                <td th:text="${s.specialization_number}" class="text-muted small"></td>
+                <td th:text="${s.name}" class="fw-bold text-violet"></td>
+                <td class="text-center">
+                    <a th:href="@{/specs/edit/{id}(id=${s.specialization_number})}"
+                       class="btn btn-sm btn-outline-warning">✎</a>
+                    <a th:href="@{/specs/delete/{id}(id=${s.specialization_number})}"
+                       class="btn btn-sm btn-outline-danger"
+                       onclick="return confirm('Вы уверены? Удаление невозможно, если направление уже назначено тренеру или клиенту.')">✕</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div th:if="${error}" class="alert alert-custom shadow-sm mb-3 d-flex align-items-center" role="alert">
+        <span class="fs-4 me-2">⚠️</span>
+        <div th:text="${error}"></div>
+    </div>
+
+    <div class="card shadow-sm p-4 bg-white">
+        <div class="d-flex align-items-center mb-3">
+            <span class="fs-4 me-2">✙</span>
+            <h5 class="m-0 text-dark">Добавить новое направление</h5>
+        </div>
+        <form th:action="@{/specs/save}" th:object="${newSpec}" method="post" class="row g-3">
+            <div class="col-md-9">
+                <input type="text" th:field="*{name}" class="form-control"
+                       placeholder="Например: Пилатес или Бокс" required>
+            </div>
+            <div class="col-md-3">
+                <button class="btn btn-dark w-100 fw-bold shadow-sm">Добавить</button>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

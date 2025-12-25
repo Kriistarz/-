@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактирование тренера | Fitness </title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        :root { --violet: #6f42c1; --dark-violet: #4b2394; }
+        .navbar { background-color: var(--dark-violet) !important; padding: 0.8rem 0; }
+        .card { border: none; border-radius: 20px; }
+        .btn-violet { background-color: var(--violet); color: white; border: none; transition: 0.3s; }
+        .btn-violet:hover { background-color: var(--dark-violet); color: white; transform: translateY(-2px); }
+        .form-label { font-weight: 600; color: #444; margin-bottom: 0.4rem; }
+        .form-control, .form-select { border-radius: 10px; padding: 0.6rem 1rem; border: 1px solid #dee2e6; }
+        .form-control:focus, .form-select:focus { border-color: var(--violet); box-shadow: 0 0 0 0.25rem rgba(111, 66, 193, 0.15); }
+    </style>
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark shadow mb-5">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/">🏋️‍♀️ FITNESS </a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link text-white" href="/coaches">← Назад к списку</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            <div class="card shadow-sm p-4 p-md-5 bg-white">
+                <div class="text-center mb-4">
+                    <span class="display-6">📝</span>
+                    <h3 class="mt-2 fw-bold text-dark">Профиль тренера</h3>
+                    <p class="text-muted small">Изменение данных сотрудника</p>
+                </div>
+
+                <form th:action="@{/coaches/save}" th:object="${coach}" method="post" class="row g-4">
+                    <input type="hidden" th:field="*{coach_number}">
+
+                    <div class="col-12">
+                        <label class="form-label">ФИО тренера</label>
+                        <input type="text" th:field="*{full_name}" class="form-control" required placeholder="Введите имя">
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Направление (Специализация)</label>
+                        <select th:field="*{specialization}" class="form-select">
+                            <option value="">Выберите специализацию</option>
+                            <option th:each="s : ${specs}"
+                                    th:value="${s.specialization_number}"
+                                    th:text="${s.name}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Номер телефона</label>
+                        <input type="text"
+                               th:field="*{phone}"
+                               class="form-control"
+                               placeholder="89001234567"
+                               pattern="[0-9]{10,11}"
+                               title="Введите только цифры (10 или 11 цифр)"
+                               oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Электронная почта</label>
+                        <input type="email" th:field="*{email}" class="form-control" placeholder="Email" required>
+                    </div>
+
+                    <div class="col-12 mt-5">
+                        <button type="submit" class="btn btn-violet btn-lg w-100 fw-bold shadow-sm">Сохранить изменения</button>
+                        <div class="text-center mt-3">
+                            <a href="/coaches" class="text-decoration-none text-muted small">Отменить</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
